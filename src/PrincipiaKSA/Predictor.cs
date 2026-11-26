@@ -1102,6 +1102,22 @@ internal static class Predictor
             danger = Danger(frame, trajectory.Times, relative);
         }
 
+        // The parent's apsides until the path leaves its sphere (moons' included) for good: past an escape, the farthest
+        // point from the parent is no apoapsis, but an excursion out and back keeps its apsides.
+        double finalExit = double.PositiveInfinity;
+        for (int s = line.Stretches.Length - 1; s >= 0; s--)
+        {
+            int b = system.IndexOf(line.Stretches[s].Body) ?? -1;
+            while (b >= 0 && b != r.ParentIndex)
+            {
+                b = spheres.ParentOf(b);
+            }
+            if (b == r.ParentIndex)
+            {
+                finalExit = s < line.Stretches.Length - 1 ? line.Stretches[s].To : double.PositiveInfinity;
+                break;
+            }
+        }
         int Dense(int i) => denseIndex[Math.Clamp(i, 0, Math.Max(n - 1, 0))];
         return new Prediction
         {
@@ -1128,7 +1144,7 @@ internal static class Predictor
         };
 
         (double, double)[] Apsides(int apoapsis) => trajectory.Apsides
-            .Where(a => a.Body == r.ParentIndex && a.IsApoapsis == apoapsis && a.Time <= endTime)
+            .Where(a => a.Body == r.ParentIndex && a.IsApoapsis == apoapsis && a.Time <= endTime && a.Time < finalExit)
             .OrderBy(a => a.Time)
             .Select(a => (a.Time, a.Distance - r.Parent.MeanRadius))
             .ToArray();
