@@ -1137,7 +1137,7 @@ internal static class Predictor
             Markers = markers,
             ComputeMs = sw.Elapsed.TotalMilliseconds,
             Note = note,
-            ParentApsides = new ParentApsides(r.Parent, Apsides(0), Apsides(1)),
+            ParentApsides = new ParentApsides(r.Parent, Apsides(0), Apsides(1), finalExit),
             Danger = danger,
             StateTimes = trajectory.Times.ToArray(),
             States = trajectory.States.ToArray(),

@@ -112,9 +112,10 @@ internal sealed class Prediction
                                 string Name, double? Altitude = null, string? Detail = null, bool Listed = true);
 }
 
-// About the vessel's parent, in time order, for KSA's Ap/Pe gauges and warp buttons.
+// About the vessel's parent, in time order, for KSA's Ap/Pe gauges and warp buttons. FinalExit: when the path leaves the
+// parent's sphere for good (+∞ if it doesn't).
 internal sealed record ParentApsides(Astronomical Parent, (double Time, double Altitude)[] Periapsides,
-                                     (double Time, double Altitude)[] Apoapsides)
+                                     (double Time, double Altitude)[] Apoapsides, double FinalExit)
 {
     public (double Time, double Altitude)? Next(bool apoapsis, double now)
     {
