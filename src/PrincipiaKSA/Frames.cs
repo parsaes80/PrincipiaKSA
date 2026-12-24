@@ -40,7 +40,7 @@ internal sealed record FrameSpec(PlotFrame Kind, Astronomical Centre, int Centre
         Astronomical? secondary = system.Find(Settings.SecondaryBody);
         if (secondary == null && centre is IParentBody centreBody)
         {
-            secondary = centreBody.Children.OfType<Astronomical>()
+            secondary = centreBody.Children.AsSpan().ToArray().OfType<Astronomical>()
                                   .Where(c => system.IndexOf(c) != null)
                                   .MaxBy(c => ((IParentBody)c).Mass);
         }

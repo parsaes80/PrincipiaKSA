@@ -2,7 +2,7 @@ PrincipiaKSA: Principia's n-body gravity for Kitten Space Agency
 (Linux and Windows x64, Apple Silicon; the version is in VERSION)
 https://github.com/parsaes80/PrincipiaKSA
 
-Requires KSA 2026.11.16 or later, StarMap (KSA's mod loader) 0.5.0 or later,
+Requires KSA 2026.12.16 or later, StarMap (KSA's mod loader) 0.5.0 or later,
 and a CPU with AVX and FMA (Intel Haswell / AMD Zen or later) or Apple
 Silicon; on other CPUs the mod disables itself.
 

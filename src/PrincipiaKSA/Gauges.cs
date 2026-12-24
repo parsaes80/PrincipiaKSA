@@ -23,34 +23,35 @@ internal static class NBodyApsides
         return prediction.ParentApsides.Next(apoapsis, now);
     }
 
-    // Why Next has no apsis: the same text while the reason stands, for kFS's console.
-    public static string Missing(Vehicle vehicle, bool apoapsis)
-    {
-        string apsis = apoapsis ? "apoapsis" : "periapsis";
-        string parent = (vehicle.Orbit.Parent as IObjectId)?.Id ?? "the parent body";
-        if (Predictor.PredictionFor(vehicle) is not { } prediction)
-        {
-            return $"there is no n-body prediction to read it from: turn on Prediction in the PrincipiaKSA window, or wait " +
-                   "for it to be computed";
-        }
-        if (!ReferenceEquals(prediction.ParentApsides.Parent, vehicle.Orbit.Parent))
-        {
-            return $"the n-body prediction is being recomputed about {parent}";
-        }
-        if (double.IsFinite(prediction.ParentApsides.FinalExit))
-        {
-            return $"the n-body path leaves {parent}'s sphere of influence before another {apsis}";
-        }
-        if (prediction.Impact)
-        {
-            return $"the n-body path hits the surface before the next {apsis}";
-        }
-        if (prediction.AwaitingPlanets)
-        {
-            return $"the n-body prediction is still being extended and doesn't reach the next {apsis} yet";
-        }
-        return $"the n-body prediction ends before the next {apsis}: raise its Steps in the PrincipiaKSA window";
-    }
+    // Off with Kfs.cs, its only user.
+    // // Why Next has no apsis: the same text while the reason stands, for kFS's console.
+    // public static string Missing(Vehicle vehicle, bool apoapsis)
+    // {
+    //     string apsis = apoapsis ? "apoapsis" : "periapsis";
+    //     string parent = (vehicle.Orbit.Parent as IObjectId)?.Id ?? "the parent body";
+    //     if (Predictor.PredictionFor(vehicle) is not { } prediction)
+    //     {
+    //         return $"there is no n-body prediction to read it from: turn on Prediction in the PrincipiaKSA window, or wait " +
+    //                "for it to be computed";
+    //     }
+    //     if (!ReferenceEquals(prediction.ParentApsides.Parent, vehicle.Orbit.Parent))
+    //     {
+    //         return $"the n-body prediction is being recomputed about {parent}";
+    //     }
+    //     if (double.IsFinite(prediction.ParentApsides.FinalExit))
+    //     {
+    //         return $"the n-body path leaves {parent}'s sphere of influence before another {apsis}";
+    //     }
+    //     if (prediction.Impact)
+    //     {
+    //         return $"the n-body path hits the surface before the next {apsis}";
+    //     }
+    //     if (prediction.AwaitingPlanets)
+    //     {
+    //         return $"the n-body prediction is still being extended and doesn't reach the next {apsis} yet";
+    //     }
+    //     return $"the n-body prediction ends before the next {apsis}: raise its Steps in the PrincipiaKSA window";
+    // }
 
     // Replace Orbit.PeriapsisAltitude and ApoapsisAltitude in Program.UpdateGauges.
     public static double PeriapsisAltitude(Orbit orbit) => Altitude(orbit, apoapsis: false);
